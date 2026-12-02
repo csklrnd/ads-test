@@ -16,9 +16,13 @@ class LocationRepository
     ) {
     }
 
+    /**
+     * @return list<array{id: int, name: string}>
+     */
     public function getCities(): array
     {
-        return $this->db->queryAssoc(
+        /** @var list<array{id: int, name: string}> $rows */
+        $rows = $this->db->queryAssoc(
             "SELECT
                 id,
                 CONCAT(name, ' (', region, ')') as name
@@ -26,16 +30,24 @@ class LocationRepository
             FROM weather.cities
             ORDER BY name, region"
         );
+
+        return $rows;
     }
 
+    /**
+     * @return list<array{region: string}>
+     */
     public function getRegions(): array
     {
-        return $this->db->queryAssoc(
+        /** @var list<array{region: string}> $rows */
+        $rows = $this->db->queryAssoc(
             "SELECT
                 DISTINCT region
 
             FROM weather.cities
             ORDER BY region"
         );
+
+        return $rows;
     }
 }

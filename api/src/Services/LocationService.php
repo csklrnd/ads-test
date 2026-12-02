@@ -16,11 +16,17 @@ class LocationService
     ) {
     }
 
+    /**
+     * @return list<array{id: int, name: string}>
+     */
     public function getCities(): array
     {
         return $this->locationRepository->getCities();
     }
 
+    /**
+     * @return list<array{region: string}>
+     */
     public function getRegions(): array
     {
         return $this->locationRepository->getRegions();

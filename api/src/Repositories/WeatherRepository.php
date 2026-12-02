@@ -16,6 +16,9 @@ class WeatherRepository
     ) {
     }
 
+    /**
+     * @return list<array{date: string, min_temp: float, max_temp: float, precipitation: float}>
+     */
     public function getCityWeather(int $cityId, ?int $dateFrom, ?int $dateTo): array
     {
         // Mivel nem hiányzik egyik táblából sem dátum, ezért elég az inner join..
@@ -37,7 +40,8 @@ class WeatherRepository
             $binds[":dateTo"] = $dateTo;
         }
 
-        return $this->db->queryAssoc(
+        /** @var list<array{date: string, min_temp: float, max_temp: float, precipitation: float}> $rows */
+        $rows = $this->db->queryAssoc(
             "SELECT
                 DATE_FORMAT(minimum_temperatures.date, '%Y-%m-%d') as date,
                 minimum_temperatures.min_temp,
@@ -53,8 +57,13 @@ class WeatherRepository
             ORDER BY minimum_temperatures.date",
             $binds
         );
+
+        return $rows;
     }
 
+    /**
+     * @return list<array{date: string, min_temp: float, max_temp: float, precipitation: float}>
+     */
     public function getRegionWeather(string $region, ?int $dateFrom, ?int $dateTo): array
     {
         // Mivel nem hiányzik egyik táblából sem dátum, ezért elég az inner join..
@@ -76,7 +85,8 @@ class WeatherRepository
             $binds[":dateTo"] = $dateTo;
         }
 
-        return $this->db->queryAssoc(
+        /** @var list<array{date: string, min_temp: float, max_temp: float, precipitation: float}> $rows */
+        $rows = $this->db->queryAssoc(
             "SELECT
                 DATE_FORMAT(minimum_temperatures.date, '%Y-%m-%d') as date,
                 ROUND(AVG(minimum_temperatures.min_temp), 2) as min_temp,
@@ -93,5 +103,7 @@ class WeatherRepository
             ORDER BY minimum_temperatures.date",
             $binds
         );
+
+        return $rows;
     }
 }

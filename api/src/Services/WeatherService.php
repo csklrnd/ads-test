@@ -16,11 +16,17 @@ class WeatherService
     ) {
     }
 
+    /**
+     * @return list<array{date: string, min_temp: float, max_temp: float, precipitation: float}>
+     */
     public function getCityWeather(int $cityId, ?int $dateFrom, ?int $dateTo): array
     {
         return $this->weatherRepository->getCityWeather($cityId, $dateFrom, $dateTo);
     }
 
+    /**
+     * @return list<array{date: string, min_temp: float, max_temp: float, precipitation: float}>
+     */
     public function getRegionWeather(string $region, ?int $dateFrom, ?int $dateTo): array
     {
         return $this->weatherRepository->getRegionWeather($region, $dateFrom, $dateTo);

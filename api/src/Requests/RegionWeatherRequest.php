@@ -17,6 +17,9 @@ class RegionWeatherRequest
     ) {
     }
 
+    /**
+     * @return array<string, int|array{filter: int, flags?: int, options?: array<string, mixed>}>
+     */
     public function rules(): array
     {
         return [
@@ -26,6 +29,9 @@ class RegionWeatherRequest
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getValues(): array
     {
         $values = filter_var_array($this->request->query, $this->rules());
