@@ -261,7 +261,7 @@ export function City() {
                           {row.avg_temp} {tempUnit}
                         </td>
                         <td className="px-6 py-3 whitespace-nowrap text-right text-gray-700">
-                          {row.precipitation} ({precipitationUnit})
+                          {row.precipitation} {precipitationUnit}
                         </td>
                       </tr>
                     ))}
