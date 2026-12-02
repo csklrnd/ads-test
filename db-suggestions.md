@@ -19,7 +19,8 @@ date - inkább date -et használnék (úgyis mindenhol formázva van), de bigint
 
 
 
-```13
+```
+13
 9.4
 14.6
 15.5
