@@ -1,5 +1,5 @@
 import { calculateAverage, calculateMode } from '../utils/math'
-import { UNIT_CONFIG, UNIT_LABELS, type UnitSystem  } from '../config'
+import { UNIT_LABELS, type UnitSystem  } from '../config'
 
 export interface WeatherStatRecord {
   min_temp: number
