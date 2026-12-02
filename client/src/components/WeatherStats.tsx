@@ -42,7 +42,7 @@ export function WeatherStats({ records, units }: WeatherStatsProps) {
             Min. hőmérsékletek átlaga
           </span>
           <strong className="block text-2xl font-bold text-blue-700 mt-1">
-            {avgMin} ({tempUnit})
+            {avgMin} {tempUnit}
           </strong>
           <span className="block text-xs text-blue-600 mt-2">
             Módusz: <strong>{modeMin} ({tempUnit})</strong>
@@ -54,7 +54,7 @@ export function WeatherStats({ records, units }: WeatherStatsProps) {
             Max. hőmérsékletek átlaga
           </span>
           <strong className="block text-2xl font-bold text-red-700 mt-1">
-            {avgMax} ({tempUnit})
+            {avgMax} {tempUnit}
           </strong>
           <span className="block text-xs text-red-600 mt-2">
             Módusz: <strong>{modeMax} ({tempUnit})</strong>
@@ -66,7 +66,7 @@ export function WeatherStats({ records, units }: WeatherStatsProps) {
             Átlagos csapadék
           </span>
           <strong className="block text-2xl font-bold text-teal-700 mt-1">
-            {avgPrecipitation} ({precipitationUnit})
+            {avgPrecipitation} {precipitationUnit}
           </strong>
           <span className="block text-xs text-teal-600 mt-2">
             Módusz: <strong>{modePrecipitation} ({precipitationUnit})</strong>
