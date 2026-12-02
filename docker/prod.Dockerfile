@@ -2,12 +2,14 @@ FROM trafex/php-nginx:3.6.0 AS base
 
 USER root
 
+RUN apk update && apk upgrade --no-cache
 RUN apk add --no-cache \
     php83 \
     php83-common \
     php83-xdebug \
     php83-pdo \
     php83-pdo_mysql \
+    php83-iconv \
     nodejs \
     npm \
     vim \
