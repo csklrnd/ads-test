@@ -11,6 +11,12 @@ region - index hozzáadása (gyorsabb where + group by)
 
 
 ## maximum_temperatures, minimum_temperatures, precipitation
+Az adatok könnyebb lekérdezéséhez én inkább egy táblát használnék a 3 helyett. Hiszen minden napra van minden adatunk.. Ha valamelyik napra nem lenne például csapadék, akkor az 1 táblában null -ként szerepelhetne. Így viszont kimaradna egy dátum és emiatt full outer join-t kellene használni (ami ugye mysql-ben nincs, helyette viszont nagy union kellene, ami azért nem annyira hatékony memória szempontjából)
+
+Még talán egy view is segíthetne, bár lehet nem lenne nagy performance improvement
+
+--
+
 city_id - cities id alapján (például unsigned) + foreign key hozzáadása
 
 city_id + date - primary key hozzáadása
