@@ -77,7 +77,7 @@ class RegionWeatherRequestTest extends TestCase
         $request = new RegionWeatherRequest($baseRequest);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Hiányzó régió');
+        $this->expectExceptionMessage('Hiányzó vagy érvénytelen régió');
 
         $values = $request->getValues();
     }

@@ -23,7 +23,12 @@ class RegionWeatherRequest
     public function rules(): array
     {
         return [
-            'region' => FILTER_SANITIZE_SPECIAL_CHARS,
+            'region' => [
+                'filter' => FILTER_VALIDATE_REGEXP,
+                'options' => [
+                    'regexp' => '/^[\p{L} .-]+$/u'
+                ],
+            ],
             'dateFrom' => FILTER_VALIDATE_INT,
             'dateTo' => FILTER_VALIDATE_INT,
         ];
@@ -37,7 +42,7 @@ class RegionWeatherRequest
         $values = filter_var_array($this->request->query, $this->rules());
 
         if (!isset($values['region']) || empty($values['region'])) {
-            throw new Exception("Hiányzó régió");
+            throw new Exception("Hiányzó vagy érvénytelen régió");
         }
 
         return $values;
