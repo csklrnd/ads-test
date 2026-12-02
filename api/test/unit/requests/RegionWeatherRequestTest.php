@@ -7,9 +7,9 @@ namespace ADS\TakeHome\Tests\Unit\Request;
 use ADS\TakeHome\Framework\HttpRequest;
 use ADS\TakeHome\Requests\RegionWeatherRequest;
 use Exception;
-use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 class RegionWeatherRequestTest extends TestCase
 {

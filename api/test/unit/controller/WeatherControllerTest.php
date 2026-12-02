@@ -10,14 +10,13 @@ use ADS\TakeHome\Framework\JsonHttpResponse;
 use ADS\TakeHome\Requests\CityWeatherRequest;
 use ADS\TakeHome\Services\WeatherService;
 use Exception;
-use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
 
 class WeatherControllerTest extends TestCase
 {
-
     /** @var WeatherService&MockObject */
     private WeatherService $weatherService;
 
