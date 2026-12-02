@@ -26,6 +26,9 @@ export function calculateMode(values: number[]): string {
     }
   }
 
+  // Ha minden szám csak egyszer szerepel, nincs módusz
+  if (maxCount <= 1) return 'Nincs módusz'
+
   return `${mode} (${maxCount}x)`
 }
 
