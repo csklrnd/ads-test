@@ -15,21 +15,24 @@ export function calculateMode(values: number[]): string {
 
   const counts = new Map<number, number>()
   let maxCount = 0
-  let mode = values.at(0)
 
   for (const val of values) {
     const count = (counts.get(val) ?? 0) + 1
     counts.set(val, count)
     if (count > maxCount) {
       maxCount = count
-      mode = val
     }
   }
 
   // Ha minden szám csak egyszer szerepel, nincs módusz
   if (maxCount <= 1) return 'Nincs módusz'
 
-  return `${mode} (${maxCount}x)`
+  const modes = Array.from(counts.entries())
+    .filter(([, count]) => count === maxCount)
+    .map(([val]) => val)
+    .sort((a, b) => a - b)
+
+  return `${modes.join(', ')} (${maxCount}x)`
 }
 
 export function calculateAverage(values: number[], decimals = 2): string {
