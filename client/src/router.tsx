@@ -2,7 +2,6 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-  redirect,
 } from '@tanstack/react-router'
 import { Layout } from './components/Layout'
 import { Greeter } from './pages/Greeter'
@@ -16,12 +15,6 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: Greeter,
-})
-
-const greeterRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/greeter',
   component: Greeter,
 })
 
