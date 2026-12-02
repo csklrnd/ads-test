@@ -40,3 +40,17 @@ export function calculateAverage(values: number[], decimals = 2): string {
   const sum = values.reduce((acc, val) => acc + val, 0)
   return (sum / values.length).toFixed(decimals)
 }
+
+export function calculateMedian(values: number[], decimals = 2): string {
+  if (values.length === 0) return '0'
+
+  const sorted = [...values].sort((a, b) => a - b)
+  const mid = Math.floor(sorted.length / 2)
+
+  const median =
+    sorted.length % 2 !== 0
+      ? sorted[mid]
+      : (sorted[mid - 1] + sorted[mid]) / 2
+
+  return median.toFixed(decimals)
+}
