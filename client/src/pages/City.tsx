@@ -68,6 +68,7 @@ export function City() {
     try {
       setIsSubmitting(true)
       setSubmitError(null)
+      setResults(null)
 
       const params = new URLSearchParams()
       if (selectedCity) params.append('cityId', selectedCity)

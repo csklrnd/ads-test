@@ -62,6 +62,7 @@ export function Region() {
     try {
       setIsSubmitting(true)
       setSubmitError(null)
+      setResults(null)
 
       const params = new URLSearchParams()
       if (regionName.trim()) params.append('region', regionName.trim())
