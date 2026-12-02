@@ -14,6 +14,7 @@ region - index hozzáadása (gyorsabb where + group by)
 city_id - cities id alapján (például unsigned) + foreign key hozzáadása
 
 city_id + date - primary key hozzáadása
+
 date - inkább date -et használnék (úgyis mindenhol formázva van), de bigint helyett mondjuk int -t (biztos nem kerül bele akkora szám) + index hozzáadása
 
 
@@ -27,6 +28,7 @@ date - inkább date -et használnék (úgyis mindenhol formázva van), de bigint
 átlag: 13.125
 
 adatbázis szerint kerekítve 2 tizedesjegyre: 13.12 (FLOAT)
+
 helyes kerekítéssel 13.13 lenne
 
 ez az eltérés a float miatt van, a DECIMAL megoldaná
