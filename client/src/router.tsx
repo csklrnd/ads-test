@@ -16,9 +16,7 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  beforeLoad: () => {
-    throw redirect({ to: '/greeter' })
-  },
+  component: Greeter,
 })
 
 const greeterRoute = createRoute({
@@ -39,7 +37,7 @@ const regionRoute = createRoute({
   component: Region,
 })
 
-const routeTree = rootRoute.addChildren([indexRoute, greeterRoute, cityRoute, regionRoute])
+const routeTree = rootRoute.addChildren([indexRoute, cityRoute, regionRoute])
 
 export const router = createRouter({ routeTree })
 

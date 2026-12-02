@@ -14,7 +14,7 @@ function LayoutContent() {
     <div className="min-h-screen bg-gray-50 text-gray-900">
       <nav className="bg-white shadow-sm border-b px-6 py-4 flex items-center gap-6">
         <Link
-          to="/greeter"
+          to="/"
           className="text-gray-600 hover:text-gray-900 pb-1"
           activeProps={{
             className: 'font-semibold text-blue-600 border-b-2 border-blue-600',
