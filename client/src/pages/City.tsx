@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { UNIT_LABELS, type UnitSystem } from '../config'
+import { UNIT_LABELS } from '../config'
 import { useUnits } from '../context/UnitsContext'
 import { Pagination } from '../components/Pagination'
 import { WeatherStats } from '../components/WeatherStats'
@@ -277,7 +277,7 @@ export function City() {
                 onPageSizeChange={setPageSize}
               />
 
-              {results && results.length > 0 && <WeatherStats records={displayResults} units={units} />}
+              {displayResults && displayResults.length > 0 && <WeatherStats records={displayResults} units={units} />}
             </>
           )}
         </div>

@@ -15,7 +15,7 @@ export function calculateMode(values: number[]): string {
 
   const counts = new Map<number, number>()
   let maxCount = 0
-  let mode = values
+  let mode = values.at(0)
 
   for (const val of values) {
     const count = (counts.get(val) ?? 0) + 1
